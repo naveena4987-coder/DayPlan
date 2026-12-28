@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DayPlan - My Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard" id="top">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✓</div>
+            <h1>DayPlan</h1>
+            <p>Plan • Organize • Achieve ♡</p>
+        </div>
+
+        <nav class="navigation">
+            <a href="#top" class="nav-link active">⌂ &nbsp; Dashboard</a>
+            <a href="#tasks" class="nav-link">☑ &nbsp; My Tasks</a>
+            <a href="/logout" class="nav-link">↪ &nbsp; Logout</a>
+        </nav>
+
+        <div class="sidebar-decoration">
+            <div class="plant">🌿</div>
+            <p>Dream big.<br>Plan well.<br>Achieve more. ♡</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <p>Welcome, {{ session.get('user_name', 'Planner') }}! ♡</p>
+            <a href="/logout" class="logout-button">Logout ↗</a>
+        </div>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h2>Plan your day,<br>Achieve your goals!</h2>
+                <p>Small steps, big progress ♡</p>
+            </div>
+
+            <div class="hero-decoration">
+                <span>📅</span>
+                <span>🌷</span>
+                <span>✨</span>
+            </div>
+        </section>
+
+        {% set total = tasks|length %}
+        {% set completed = tasks|selectattr("status", "equalto", "Completed")|list|length %}
+        {% set pending = total - completed %}
+
+        <section class="summary-cards">
+
+            <div class="summary-card total-card">
+                <div class="summary-icon">✓</div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h3>{{ total }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card completed-card">
+                <div class="summary-icon">✓</div>
+                <div>
+                    <p>Completed Tasks</p>
+                    <h3>{{ completed }}</h3>
+                </div>
+            </div>
+
+            <div class="summary-card pending-card">
+                <div class="summary-icon">◷</div>
+                <div>
+                    <p>Pending Tasks</p>
+                    <h3>{{ pending }}</h3>
+                </div>
+            </div>
+
+        </section>
+
+        {% if total > 0 %}
+            {% set progress = (completed * 100 / total)|round|int %}
+        {% else %}
+            {% set progress = 0 %}
+        {% endif %}
+
+        <section class="progress-section">
+            <div class="progress-heading">
+                <h3>Today's Progress 🌷</h3>
+                <span>{{ progress }}%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" style="width: {{ progress }}%;"></div>
+            </div>
+
+            <p>{{ completed }} out of {{ total }} tasks completed. Keep going!</p>
+        </section>
+
+        <section class="task-section" id="tasks">
+
+            <div class="task-heading">
+                <h2>✦ My Tasks</h2>
+            </div>
+
+            <form action="/add" method="POST" class="add-task-form">
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="What would you like to do today?"
+                    required
+                >
+
+                <button type="submit">+ Add Task</button>
+            </form>
+
+            {% if tasks %}
+
+                <div class="task-list">
+
+                    {% for task in tasks %}
+
+                        <div class="task-item {% if task['status'] == 'Completed' %}task-completed{% endif %}">
+
+                            <div class="task-name">
+
+                                {% if task["status"] == "Pending" %}
+                                    <span class="task-circle">○</span>
+                                {% else %}
+                                    <span class="task-circle">✓</span>
+                                {% endif %}
+
+                                <span>{{ task["title"] }}</span>
+
+                            </div>
+
+                            <div class="task-actions">
+
+                                <a href="/edit/{{ task['id'] }}" class="edit-button">
+                                    ✏️ Edit
+                                </a>
+
+                                {% if task["status"] == "Pending" %}
+                                    <form action="/complete/{{ task['id'] }}" method="POST">
+                                        <button type="submit" class="complete-button">
+                                            Complete
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span class="completed-label">Completed</span>
+                                {% endif %}
+
+                                <form action="/delete/{{ task['id'] }}" method="POST">
+                                    <button type="submit" class="delete-button">
+                                        🗑
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+                    <div>🌷</div>
+                    <h3>No tasks yet!</h3>
+                    <p>Add your first task and make today productive.</p>
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <footer class="dashboard-footer">
+            ♡ Small steps, big progress ♡
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+/* DAYPLAN COLOUR PALETTE */
+
+:root {
+    --pear: #D1E231;
+    --indigo: #A5A0D6;
+    --mint: #B7DCC8;
+    --berry: #8A3158;
+    --cream: #FFF9F0;
+    --dark: #39232E;
+    --white: #FFFFFF;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+.signup-page {
+    min-height: 100vh;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+}
+
+/* BACKGROUND SHAPES */
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.shape-pear {
+    width: 260px;
+    height: 260px;
+    background: var(--pear);
+    top: -150px;
+    left: 35%;
+}
+
+.shape-indigo {
+    width: 230px;
+    height: 230px;
+    background: var(--indigo);
+    bottom: -130px;
+    left: 40%;
+}
+
+.shape-mint {
+    width: 180px;
+    height: 180px;
+    background: var(--mint);
+    bottom: -100px;
+    right: -70px;
+}
+
+/* LEFT HERO SECTION */
+
+.hero-section {
+    width: 52%;
+    min-height: 100vh;
+    padding: 55px 7%;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.brand-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--berry);
+    color: white;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+}
+
+.brand h1 {
+    font-family: Georgia, serif;
+    color: var(--berry);
+    font-size: 65px;
+}
+
+.tagline {
+    font-size: 20px;
+    color: var(--berry);
+    margin: 15px 0 55px;
+    letter-spacing: 1px;
+}
+
+.hero-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 4vw, 52px);
+    line-height: 1.15;
+    color: var(--dark);
+}
+
+.hero-heading h2 span {
+    color: var(--berry);
+    font-style: italic;
+    font-size: 1.15em;
+}
+
+.features {
+    margin-top: 35px;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 19px;
+}
+
+.feature-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.feature-icon.pear {
+    background: var(--pear);
+}
+
+.feature-icon.mint {
+    background: var(--mint);
+}
+
+/* DESK DECORATION */
+
+.desk-decoration {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+    margin-top: 55px;
+}
+
+.books {
+    width: 225px;
+}
+
+.book {
+    padding: 13px;
+    margin-top: 5px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 5px;
+    box-shadow: 2px 4px 5px rgba(0,0,0,0.12);
+}
+
+.book-one {
+    background: var(--pear);
+}
+
+.book-two {
+    background: var(--indigo);
+}
+
+.book-three {
+    background: var(--berry);
+    color: white;
+}
+
+.pencil-holder {
+    background: var(--mint);
+    color: var(--berry);
+    padding: 22px 12px;
+    border-radius: 10px;
+    font-size: 25px;
+}
+
+.clock {
+    font-size: 65px;
+    color: var(--berry);
+}
+
+.quote {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--berry);
+    margin-top: 25px;
+    line-height: 1.4;
+}
+
+/* RIGHT FORM SECTION */
+
+.form-section {
+    width: 48%;
+    min-height: 100vh;
+    padding: 45px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.top-note {
+    align-self: flex-end;
+    color: var(--berry);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.top-note span {
+    color: var(--berry);
+    font-size: 32px;
+}
+
+.signup-card {
+    width: 100%;
+    max-width: 570px;
+    background: rgba(255, 255, 255, 0.88);
+    border: 2px solid var(--pear);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 15px 40px rgba(75, 45, 60, 0.12);
+}
+
+.card-label {
+    display: table;
+    margin: 0 auto 15px;
+    padding: 12px 28px;
+    border-radius: 30px;
+    background: var(--berry);
+    color: white;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.signup-card h2 {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 43px;
+    color: var(--berry);
+    margin-bottom: 10px;
+}
+
+.card-subtitle {
+    text-align: center;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.heart-divider {
+    text-align: center;
+    color: var(--berry);
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+/* FORM INPUTS */
+
+.input-group {
+    margin-bottom: 19px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--berry);
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 17px;
+    border: 1.5px solid #D6C6B8;
+    border-radius: 13px;
+    background: var(--cream);
+    font-size: 15px;
+    color: var(--dark);
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    border-color: var(--berry);
+    box-shadow: 0 0 0 3px rgba(138, 49, 88, 0.10);
+}
+
+.input-group input::placeholder {
+    color: #95848A;
+}
+
+/* PASSWORD VISIBILITY */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 55px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--berry);
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* CREATE ACCOUNT BUTTON */
+
+.create-button {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    border-radius: 35px;
+    background: var(--berry);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 0 6px 15px rgba(138, 49, 88, 0.20);
+    transition: 0.3s;
+}
+
+.create-button span {
+    margin-left: 10px;
+    font-size: 23px;
+}
+
+.create-button:hover {
+    background: #702344;
+    transform: translateY(-2px);
+}
+
+/* LOGIN LINK */
+
+.or-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.or-divider span {
+    flex: 1;
+    height: 1px;
+    background: #C9B5BA;
+}
+
+.or-divider p {
+    color: var(--berry);
+}
+
+.login-link {
+    text-align: center;
+    background: var(--mint);
+    padding: 17px;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.login-link a {
+    color: var(--berry);
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 8px;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+.flash-message {
+    text-align: center;
+    color: var(--berry);
+    background: #F8E6ED;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .signup-page {
+        flex-direction: column;
+    }
+
+    .hero-section,
+    .form-section {
+        width: 100%;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding: 45px 8%;
+    }
+
+    .brand h1 {
+        font-size: 48px;
+    }
+
+    .tagline {
+        margin-bottom: 35px;
+    }
+
+    .form-section {
+        min-height: auto;
+        padding: 30px 20px 50px;
+    }
+
+    .top-note {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .hero-heading h2 {
+        font-size: 36px;
+    }
+
+    .signup-card {
+        padding: 25px 18px;
+    }
+
+    .signup-card h2 {
+        font-size: 34px;
+    }
+
+    .desk-decoration {
+        gap: 8px;
+    }
+
+    .books {
+        width: 170px;
+    }
+
+    .clock {
+        font-size: 45px;
+    }
+}

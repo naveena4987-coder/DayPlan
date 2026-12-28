@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DayPlan - Edit Task</title>
+
+    <style>
+        :root {
+            --pear: #D1E231;
+            --indigo: #A5A0D6;
+            --mint: #B7DCC8;
+            --berry: #8A3158;
+            --cream: #FFF9F0;
+            --dark: #39232E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .edit-container {
+            background: white;
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(57, 35, 46, 0.10);
+        }
+
+        h1 {
+            color: var(--berry);
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            color: #75636C;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--indigo);
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 22px;
+        }
+
+        input:focus {
+            border-color: var(--berry);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        button, .cancel {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            background: var(--pear);
+            color: var(--dark);
+        }
+
+        .cancel {
+            background: var(--mint);
+            color: var(--dark);
+        }
+
+        button:hover, .cancel:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="edit-container">
+
+        <h1>✏️ Edit Your Task</h1>
+
+        <p>Make changes to your task and save your progress.</p>
+
+        <form method="POST">
+
+            <label for="title">Task Name</label>
+
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="{{ task['title'] }}"
+                required
+            >
+
+            <div class="buttons">
+
+                <button type="submit">Save Changes</button>
+
+                <a href="/" class="cancel">Cancel</a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
